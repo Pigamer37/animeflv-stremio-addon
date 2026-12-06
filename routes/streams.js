@@ -296,12 +296,25 @@ const isInternal = (stream) => stream.url !== undefined || stream.infoHash !== u
 
 /**
  * @param {Object<string, Promise<Array>>} sources - each source's streams promise, by its name, in priority order
+ * @param {number} [deadlineMs=14000] - max time to wait for slow sources before returning what already resolved
  * @return {Promise<Array>} the streams of the sources that got them
  */
-function CombineStreams(sources) {
+function CombineStreams(sources, deadlineMs = 14000) {
   const names = Object.keys(sources)
-  return Promise.allSettled(Object.values(sources)).then((results) => results.reduce((combined, result, i) => {
-    if (!result.value) {
+  const promises = Object.values(sources)
+  let timer
+  const timeout = (deadlineMs > 0 && Number.isFinite(deadlineMs))
+    ? new Promise((resolve) => {
+        timer = setTimeout(() => resolve({ status: "rejected", reason: Error(`Timed out after ${deadlineMs}ms`) }), deadlineMs)
+        timer.unref?.()
+      })
+    : null
+  const settled = promises.map((p) => {
+    const wrapped = p.then((value) => ({ status: "fulfilled", value }), (reason) => ({ status: "rejected", reason }))
+    return timeout ? Promise.race([wrapped, timeout]) : wrapped
+  })
+  return Promise.all(settled).finally(() => clearTimeout(timer)).then((results) => results.reduce((combined, result, i) => {
+    if (result.status !== "fulfilled" || !result.value) {
       console.error(`\x1b[31mFailed on ${names[i]} stream search because:\x1b[39m ` + result.reason)
       return combined
     }
