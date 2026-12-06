@@ -49,6 +49,7 @@ class Metadata {
  * @returns {Promise<Object>} array of metadata objects or movie items
  */
   static GetTMDBMeta(imdbID, lang = undefined) {
+    if (!process.env.TMDB_API_READ_TOKEN) return Promise.reject(new Error("TMDB_API_READ_TOKEN is not configured"))
     const reqURL = (lang === undefined) ?
       `${TMDB_API_BASE}/find/${imdbID}?external_source=imdb_id` :
       `${TMDB_API_BASE}/find/${imdbID}?external_source=imdb_id&language=${lang}`;
@@ -76,6 +77,7 @@ class Metadata {
  * @returns {Promise<Object>} array of metadata objects or movie items
  */
   static GetTMDBMetaFromTMDBID(tmdbID, mediaType, lang = undefined) {
+    if (!process.env.TMDB_API_READ_TOKEN) return Promise.reject(new Error("TMDB_API_READ_TOKEN is not configured"))
     if (mediaType === "series") mediaType = "tv"
     const reqURL = (lang === undefined) ?
       `${TMDB_API_BASE}/${mediaType}/${tmdbID}` :
@@ -101,6 +103,7 @@ class Metadata {
     })
   }
   static GetIMDBIDFromTMDBID(tmdbID, mediaType) {
+    if (!process.env.TMDB_API_READ_TOKEN) return Promise.reject(new Error("TMDB_API_READ_TOKEN is not configured"))
     if (mediaType === "series") mediaType = "tv"
     const reqURL = `${TMDB_API_BASE}/${mediaType}/${tmdbID}/external_ids`
     const options = { headers: GetTMDBAuthToken() }
