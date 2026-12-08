@@ -9,7 +9,8 @@
 <p align="center"><img src="https://latanime.org/img/logito.png" alt="Latanime logo" width="256"/></p>
 <p align="center"><img src="https://apotoxinfansub.com/images/isologo.svg" alt="Apotoxin Fansub logo" width="256"/></p>
 <p align="center"><img src="https://porygonsubs.com/assets/img/logo-2.png" alt="PorygonSubs logo" width="256"/></p>
-Node.js and express.js based addon to add AnimeAV1, Henaojara, TioAnime, Latanime, Apotoxin Fansub & PorygonSubs functionallity to Stremio, not affiliated with any of them. (I'm new to backend so I'm using it as a learning experience).
+<p align="center"><img src="https://animegratis.net/icons/logo_animegratis_web_desktop.webp" alt="AnimeGratis logo" width="256"/></p>
+Node.js and express.js based addon to add AnimeAV1, Henaojara, TioAnime, Latanime, Apotoxin Fansub, PorygonSubs & AnimeGratis functionallity to Stremio, not affiliated with any of them. (I'm new to backend so I'm using it as a learning experience).
 
 ## Normal use
 ### Install by visiting <https://pigamer37.alwaysdata.net/configure>, or by copying <stremio://pigamer37.alwaysdata.net/manifest.json> on your browser or paste <https://pigamer37.alwaysdata.net/manifest.json> on the Stremio addons search bar :mag: or the Add addon button
@@ -20,11 +21,11 @@ Node.js and express.js based addon to add AnimeAV1, Henaojara, TioAnime, Latanim
 - :wrench: Compatible with other addons, like Cinemeta, TMDB or kitsu so you can use your preferred metadata provider (see [supported ID's](#endpoints) for technical details)
 - :page_with_curl: See metadata extracted from AnimeAV1, Henaojara, TioAnime & Latanime natively in Stremio, like synopses/overviews, genres, related media, episode lists and release dates for upcoming episodes
   - :calendar: If you add series to your library (through an AnimeFLV or TioAnime ID), upcoming episodes will show up in your Stremio calendar!
-- :satellite: Provides stream sources from AnimeAV1, Henaojara, TioAnime, Latanime, Apotoxin Fansub & PorygonSubs
+- :satellite: Provides stream sources from AnimeAV1, Henaojara, TioAnime, Latanime, Apotoxin Fansub, PorygonSubs & AnimeGratis
   - :mag_right: Detective Conan episodes and movies also get Apotoxin Fansub's torrents (they play directly in Stremio) and streams. Apotoxin only subtitles Conan, so it has no catalog of its own
   - :mag_right: Pokémon and the other series PorygonSubs subtitles also get its streams (matched by IMDB ID for Pokémon, and by title for the rest). PorygonSubs has no catalog of its own
 
-This addon provides metadata and streaming options from AnimeAV1, Henaojara, TioAnime, Latanime, Apotoxin Fansub & PorygonSubs. It offers a catalog with airing anime on the homepage, and a searchable catalog of all AnimeAV1, Henaojara, TioAnime & Latanime, even being able to filter by genre. Additionally, when you open an item on Stremio that matches some parameters set in the manifest (generated on [`index.js`](index.js)), or whenever you start watching something, the platform will call this addon. When the program can get the data for the item you are about to watch, some metadata will be provided and/or streaming options will appear as "AnimeFLV ...", "AnimeAV1 ...", "Henaojara ...", "TioAnime ...", "AnimeJara ..." or "Latanime ..." (the ones marked as external open a player on your browser, working on getting more sources to be watchable directly on Stremio. You can add them by [configuring the addon](https://pigamer37.alwaysdata.net/configure), as they are not added by default).
+This addon provides metadata and streaming options from AnimeAV1, Henaojara, TioAnime, Latanime, Apotoxin Fansub, PorygonSubs & AnimeGratis. It offers a catalog with airing anime on the homepage, and a searchable catalog of all AnimeAV1, Henaojara, TioAnime & Latanime, even being able to filter by genre. Additionally, when you open an item on Stremio that matches some parameters set in the manifest (generated on [`index.js`](index.js)), or whenever you start watching something, the platform will call this addon. When the program can get the data for the item you are about to watch, some metadata will be provided and/or streaming options will appear as "AnimeFLV ...", "AnimeAV1 ...", "Henaojara ...", etc. (the ones marked as external open a player on your browser, working on getting more sources to be watchable directly on Stremio. You can add them by [configuring the addon](https://pigamer37.alwaysdata.net/configure), as they are not added by default).
 
 > [!TIP]
 > ### Recommendations
@@ -49,6 +50,7 @@ Parameters
    - `Henaojara ID`: starts with "henaojara:", followed by the series Henaojara slug, always. This is the "native" ID type and the one the catalogs the addon offers use. You can specify an episode number if you want. Example: `henaojara:kono-subarashii-sekai-ni-shukufuku-wo:2` *should* give results for Konosuba (Season 1 was specified with the Henaojara slug) Episode 2
    - `TioAnime ID`: starts with "tioanime:", followed by the series TioAnime slug, always. This is the "native" ID type and the one the catalogs the addon offers use. You can specify an episode number if you want. Example: `tioanime:kono-subarashii-sekai-ni-shukufuku-wo:2` *should* give results for Konosuba (Season 1 was specified with the TioAnime slug) Episode 2
    - `Latanime ID`: starts with "latanime:", followed by the series Latanime slug, always. This is the "native" ID type and the one the catalogs the addon offers use. You can specify an episode number if you want. Example: `latanime:konosuba-s1-ova-castellano:2` *should* give results for Konosuba (Season 1 was specified with the Latanime slug) Episode 2 (only Spain dub results because of the slug)
+   - `AnimeGratis ID`: starts with "animegratis:", followed by the series AnimeGratis slug, always. This is the "native" ID type and the one the catalogs the addon offers use. You can specify an episode number if you want. Example: `animegratis:kono-subarashii-sekai-ni-shukufuku-wo:2` *should* give results for Konosuba (Season 1 was specified with the AnimeGratis slug) Episode 2
    
    > [!NOTE]
    > These native ID's usually are the same (like in the example), but sometimes they may differ between them (specially on Latanime). Latanime also uses multiple slugs when using an external ID for streams, so all versions (original japanese, latin and castillian spanish) get listed
@@ -116,6 +118,9 @@ Add `NO_PROXY=api.themoviedb.org,graphql.anilist.co` to keep the metadata APIs o
 >
 > <p align="center"><img src="https://porygonsubs.com/assets/img/logo-2.png" alt="PorygonSubs logo" width="256"/></p>
 > This application/addon uses PorygonSubs but is not endorsed, certified, or otherwise approved by PorygonSubs.
+>
+> <p align="center"><img src="https://animegratis.net/icons/logo_animegratis_web_desktop.webp" alt="AnimeGratis logo" width="256"/></p>
+> This application/addon uses AnimeGratis but is not endorsed, certified, or otherwise approved by AnimeGratis.
 >
 <!-- > <p align="center"><img src="https://www3.animeflv.net/assets/animeflv/img/logo.png?v=2.3" alt="AnimeFLV logo" width="256"/></p>
 > This application/addon uses AnimeFLV but is not endorsed, certified, or otherwise approved by AnimeFLV.
