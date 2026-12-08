@@ -79,7 +79,7 @@ exports.GetAnimeBySlug = async function (slug) {
     return resp.text()
   })
   const $ = cheerio.load(html)
-  const title = $("h2").first().text().trim()
+  const title = $("h1").first().text().trim() || $("h2").first().text().trim()
   if (!title) throw Error("Invalid response!")
   const epNumbers = [...new Set($("a[href*='/ver/']").map((_, a) => Number($(a).attr("href").match(/-episodio-(\d+)$/)?.[1])).get().filter((n) => n > 0))].sort((a, b) => a - b)
   const poster = $("meta[property='og:image']").attr("content")
@@ -121,8 +121,8 @@ async function GetEpisodeLinks(slug, epNumber, title) {
   }).catch(() => null)
   if (!html) return null
   const $ = cheerio.load(html)
-  //the episode heading is "<title> - <episode>"; the title carries the dub language
-  title = title || $("h2").first().text().trim().replace(/\s+-\s+\d+$/, "") || slug.replace(/-/g, " ")
+  //the episode heading is "<title> - Episodio <episode>"; the title carries the dub language
+  title = title || ($("h1").first().text().trim() || $("h2").first().text().trim()).replace(/\s+-\s+(?:Episodio\s+)?\d+$/i, "") || slug.replace(/-/g, " ")
   const dubLang = exports.ParseTitle(title).dubLang
   const servers = $("a.play-video[data-player]").map((_, el) => {
     const embed = atob($(el).attr("data-player")).trim().replace("mega.nz/embed#!", "mega.nz/embed/")
@@ -138,9 +138,9 @@ async function SearchAnimesBySpecificURL(latanimeURL) {
     return resp.text()
   })
   const $ = cheerio.load(html)
-  return $("a[href*='/anime/']").filter((_, a) => $(a).find("h3").length > 0).map((_, a) => {
+  return $("a[href*='/anime/']").filter((_, a) => $(a).find("h2, h3").length > 0).map((_, a) => {
     const el = $(a)
-    const title = el.find("h3").first().text().trim()
+    const title = el.find("h2, h3").first().text().trim()
     const label = el.find("span.opacity-75").first().text().trim()
     return {
       title,
