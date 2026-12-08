@@ -143,7 +143,8 @@ exports.GetAnimeBySlug = async function (slug) {
     season: 1,
     episode: number,
     number,
-    thumbnail: image,
+    //thumbnail: image,
+    thumbnail: `https://cdn.animegratis.net/anime/${slug}/episodes/${number.toString().padStart(2, '0')}/thumb.webp`,
     available: true,
   }))
   const website = `${ANIMEGRATIS_BASE}/anime/${slug}`
@@ -164,7 +165,7 @@ exports.GetAnimeBySlug = async function (slug) {
     type: isMovie ? "movie" : "series",
     videos,
     poster: image,
-    background: image,
+    //background: image, No backgroud available
     genres,
     description: schema.description,
     website,
