@@ -75,6 +75,18 @@ async function checkSource(name, fn) {
       const streams = await porygonsubs.GetItemStreams(found[0].slug, false, 1);
       assert(streams.length > 0, "no streams");
       return `search=${found.length}, streams=${streams.length}`;
+    }),
+    checkSource("Internal Extractors", async () => {
+      const [av1Streams, latStreams] = await Promise.all([
+        animeAV1.GetItemStreams("fullmetal-alchemist-brotherhood", true, 1),
+        latanime.GetItemStreams("fullmetal-alchemist-brotherhood-latino", true, 1)
+      ]);
+      const all = [...av1Streams, ...latStreams];
+      const missing = ["MP4Upload", "YourUpload", "Uqload"].filter(
+        (host) => !all.some((s) => s.url && s.name.includes(host))
+      );
+      assert(missing.length === 0, `broken extractors: ${missing.join(", ")}`);
+      return `MP4Upload, YourUpload, Uqload OK (${all.length} internal streams)`;
     })
   ]);
 
