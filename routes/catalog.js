@@ -14,6 +14,7 @@ const tioanimeAPI = require('./tioanime.js')
 //const jkanimeAPI = require('./jkanime.js')
 const latanimeAPI = require('./latanime.js')
 const porygonsubsAPI = require('./porygonsubs.js')
+//const animegratisAPI = require('./animegratis.js')
 
 /**
  * Tipical express middleware callback.

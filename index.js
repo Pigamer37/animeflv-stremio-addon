@@ -478,6 +478,7 @@ app.listen(process.env.PORT || 3000, () => {
   // const jkanimeAPI = require('./routes/jkanime.js') //JKAnime answers 403 to the server's IP (#61)
   const latanimeAPI = require('./routes/latanime.js')
   const porygonsubsAPI = require('./routes/porygonsubs.js')
+  // const animegratisAPI = require('./routes/animegratis.js')
   let imports = [/*animeFLVAPI, animejaraAPI,*/ animeAV1API, tioanimeAPI, henaojaraAPI/*, jkanimeAPI*/, latanimeAPI, porygonsubsAPI/*, animegratisAPI*/]
   const REFRESH = 6 * 3600000 //newly airing shows appear within hours
   //When the code is newer than a saved list (a deploy), that list was built by the old code: refresh it right away
