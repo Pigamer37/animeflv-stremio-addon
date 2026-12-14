@@ -6,14 +6,14 @@ require('dotenv').config()//process.env.var
 const Metadata = require('./metadata_copy.js')
 const relationsAPI = require('./relations.js')
 const CLIENT_CACHE = require('../lib/clientCache.js')
-const animeFLVAPI = require('./animeFLV.js')
+// const animeFLVAPI = require('./animeFLV.js')
 const animeAV1API = require('./animeav1.js')
 const henaojaraAPI = require('./henaojara.js')
 const tioanimeAPI = require('./tioanime.js')
 // const animejaraAPI = require('./animejara.js')
 const jkanimeAPI = require('./jkanime.js')
 const latanimeAPI = require('./latanime.js')
-const animegratisAPI = require('./animegratis.js')
+// const animegratisAPI = require('./animegratis.js')
 const fuzzysort = require('fuzzysort')
 
 /**
@@ -97,22 +97,22 @@ function HandleMetaRequest(req, res, next) {
         next()
       }
     })
-  } else if (videoID?.startsWith("animegratis")){
-    const ID = idDetails[1]
-    console.log(`\x1b[33mGot a ${req.params.type} with ${videoID} ID:\x1b[39m ${ID}`)
-    animegratisAPI.GetAnimeBySlug(ID).then((animeMeta) => {
-      console.log('\x1b[36mGot AnimeGratis metadata for:\x1b[39m', animeMeta.name)
-      res.header('Cache-Control', CLIENT_CACHE.meta)
-      res.json({ meta: animeMeta, message: "Got AnimeGratis metadata!" })
-      next()
-    }).catch((err) => {
-      console.error('\x1b[31mFailed on AnimeGratis slug search because:\x1b[39m ' + err)
-      if (!res.headersSent) {
-        res.header('Cache-Control', CLIENT_CACHE.failure)
-        res.json({ meta: {}, message: "Failed getting AnimeGratis info" });
-        next()
-      }
-    })
+  // } else if (videoID?.startsWith("animegratis")){
+  //   const ID = idDetails[1]
+  //   console.log(`\x1b[33mGot a ${req.params.type} with ${videoID} ID:\x1b[39m ${ID}`)
+  //   animegratisAPI.GetAnimeBySlug(ID).then((animeMeta) => {
+  //     console.log('\x1b[36mGot AnimeGratis metadata for:\x1b[39m', animeMeta.name)
+  //     res.header('Cache-Control', CLIENT_CACHE.meta)
+  //     res.json({ meta: animeMeta, message: "Got AnimeGratis metadata!" })
+  //     next()
+  //   }).catch((err) => {
+  //     console.error('\x1b[31mFailed on AnimeGratis slug search because:\x1b[39m ' + err)
+  //     if (!res.headersSent) {
+  //       res.header('Cache-Control', CLIENT_CACHE.failure)
+  //       res.json({ meta: {}, message: "Failed getting AnimeGratis info" });
+  //       next()
+  //     }
+  //   })
   } else if (videoID?.startsWith("tioanime")){
     const ID = idDetails[1]
     console.log(`\x1b[33mGot a ${req.params.type} with ${videoID} ID:\x1b[39m ${ID}`)
@@ -261,7 +261,7 @@ const NATIVE_META_SOURCES = [
   { name: "AnimeAV1", search: (term) => animeAV1API.SearchAnimeAV1(term), meta: (slug) => animeAV1API.GetAnimeBySlug(slug) },
   // { name: "JKAnime", search: (term) => jkanimeAPI.SearchJKAnime(term), meta: (slug) => jkanimeAPI.GetAnimeBySlug(slug) }, //403 on the server (#61)
   { name: "TioAnime", search: (term) => tioanimeAPI.SearchTioAnime(term), meta: (slug) => tioanimeAPI.GetAnimeBySlug(slug) },
-  { name: "AnimeGratis", search: (term) => animegratisAPI.SearchAnimeGratis(term), meta: (slug) => animegratisAPI.GetAnimeBySlug(slug) },
+  // { name: "AnimeGratis", search: (term) => animegratisAPI.SearchAnimeGratis(term), meta: (slug) => animegratisAPI.GetAnimeBySlug(slug) },
 ]
 async function FindNativeMeta(searchTerm) {
   for (const src of NATIVE_META_SOURCES) {

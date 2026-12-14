@@ -10,10 +10,10 @@ const animeFLVAPI = require('./animeFLV.js')
 const animeAV1API = require('./animeav1.js')
 const henaojaraAPI = require('./henaojara.js')
 const tioanimeAPI = require('./tioanime.js')
-const animejaraAPI = require('./animejara.js')
-const jkanimeAPI = require('./jkanime.js')
+//const animejaraAPI = require('./animejara.js')
+//const jkanimeAPI = require('./jkanime.js')
 const latanimeAPI = require('./latanime.js')
-const animegratisAPI = require('./animegratis.js')
+//const animegratisAPI = require('./animegratis.js')
 
 /**
  * Tipical express middleware callback.
@@ -228,75 +228,75 @@ function HandleCatalogRequest(req, res, next) {
         })
       })
     }
-  } else if (req.params.videoId.startsWith("animegratis")) {
-    if (res.locals.extraParams && !req.params.videoId.includes("onair")) {
-      const page = (res.locals.extraParams.skip) ? Math.floor(res.locals.extraParams.skip / 24) + 1 : 1
-      const gottenItems = (res.locals.extraParams.skip) ? res.locals.extraParams.skip % 24 : 0
-      console.log("Skipping to page:", page, "with", gottenItems, "items already delivered")
-      catalogPromise = animegratisAPI.SearchAnimeGratis(res.locals.extraParams.search, undefined, res.locals.extraParams.genre, page, gottenItems).then((result) => {
-        console.log('\x1b[36mGot AnimeGratis metadata for:\x1b[39m', result.length, "search results")
-        return result.map((anime) => ({
-          id: `animegratis:${anime.slug}`,
-          type: anime.type,
-          name: anime.title,
-          poster: anime.poster,
-          description: anime.overview,
-          releaseInfo: anime.year ? String(anime.year) : undefined,
-          genres: anime.genres,
-        }))
-      })
-    } else {
-      catalogPromise = animegratisAPI.GetAiringAnime().then((result) => {
-        console.log('\x1b[36mGot AnimeGratis metadata for:\x1b[39m', result.length, "search results")
-        return result.map((anime) => ({
-          id: `animegratis:${anime.slug}`,
-          type: anime.type,
-          name: anime.title,
-          poster: anime.poster,
-          description: anime.overview,
-          releaseInfo: anime.year ? String(anime.year) : undefined,
-          genres: anime.genres,
-        }))
-      })
-    }
-  } else if (req.params.videoId.startsWith("jkanime")) {
-    //jkanime catalog request
-    if (res.locals.extraParams && !req.params.videoId.includes("onair")) {
-      let genreArr = res.locals.extraParams.genre
-      //calculate the page to start from, JKAnime uses 30 results per page
-      //if skip is defined, we can calculate the page and the number of items we already delivered
-      let page = (res.locals.extraParams.skip) ? Math.floor(res.locals.extraParams.skip / 30) + 1 : undefined,
-        gottenItems = (res.locals.extraParams.skip) ? res.locals.extraParams.skip % 30 : undefined
-      console.log("Skipping to page:", page, "with", gottenItems, "items already delivered")
-      catalogPromise = jkanimeAPI.SearchJKAnime(res.locals.extraParams.search, undefined, genreArr, undefined, page, gottenItems).then((result) => {
-        console.log('\x1b[36mGot JKAnime metadata for:\x1b[39m', result.length, "search results")
-        return result.map((anime) => {
-          return {
-            id: `jkanime:${anime.slug}`,
-            type: anime.type,
-            name: anime.title,
-            poster: anime.poster,
-            description: anime.overview,
-            genres: (anime.genres) ? anime.genres.map((el) => el.slice(0, 1).toUpperCase() + el.slice(1)) : undefined
-          }
-        })
-      })
-    } else {
-      catalogPromise = jkanimeAPI.GetAiringAnime().then((result) => {
-        console.log('\x1b[36mGot JKAnime metadata for:\x1b[39m', result.length, "search results")
-        return result.map((anime) => {
-          return {
-            id: `jkanime:${anime.slug}`,
-            type: anime.type,
-            name: anime.title,
-            poster: anime.poster,
-            description: anime.overview,
-            genres: (anime.genres) ? anime.genres.map((el) => el.slice(0, 1).toUpperCase() + el.slice(1)) : undefined
-          }
-        })
-      })
-    }
-  }// else {
+  //} else if (req.params.videoId.startsWith("animegratis")) {
+  //   if (res.locals.extraParams && !req.params.videoId.includes("onair")) {
+  //     const page = (res.locals.extraParams.skip) ? Math.floor(res.locals.extraParams.skip / 24) + 1 : 1
+  //     const gottenItems = (res.locals.extraParams.skip) ? res.locals.extraParams.skip % 24 : 0
+  //     console.log("Skipping to page:", page, "with", gottenItems, "items already delivered")
+  //     catalogPromise = animegratisAPI.SearchAnimeGratis(res.locals.extraParams.search, undefined, res.locals.extraParams.genre, page, gottenItems).then((result) => {
+  //       console.log('\x1b[36mGot AnimeGratis metadata for:\x1b[39m', result.length, "search results")
+  //       return result.map((anime) => ({
+  //         id: `animegratis:${anime.slug}`,
+  //         type: anime.type,
+  //         name: anime.title,
+  //         poster: anime.poster,
+  //         description: anime.overview,
+  //         releaseInfo: anime.year ? String(anime.year) : undefined,
+  //         genres: anime.genres,
+  //       }))
+  //     })
+  //   } else {
+  //     catalogPromise = animegratisAPI.GetAiringAnime().then((result) => {
+  //       console.log('\x1b[36mGot AnimeGratis metadata for:\x1b[39m', result.length, "search results")
+  //       return result.map((anime) => ({
+  //         id: `animegratis:${anime.slug}`,
+  //         type: anime.type,
+  //         name: anime.title,
+  //         poster: anime.poster,
+  //         description: anime.overview,
+  //         releaseInfo: anime.year ? String(anime.year) : undefined,
+  //         genres: anime.genres,
+  //       }))
+  //     })
+  //   }
+  // } else if (req.params.videoId.startsWith("jkanime")) {
+  //   //jkanime catalog request
+  //   if (res.locals.extraParams && !req.params.videoId.includes("onair")) {
+  //     let genreArr = res.locals.extraParams.genre
+  //     //calculate the page to start from, JKAnime uses 30 results per page
+  //     //if skip is defined, we can calculate the page and the number of items we already delivered
+  //     let page = (res.locals.extraParams.skip) ? Math.floor(res.locals.extraParams.skip / 30) + 1 : undefined,
+  //       gottenItems = (res.locals.extraParams.skip) ? res.locals.extraParams.skip % 30 : undefined
+  //     console.log("Skipping to page:", page, "with", gottenItems, "items already delivered")
+  //     catalogPromise = jkanimeAPI.SearchJKAnime(res.locals.extraParams.search, undefined, genreArr, undefined, page, gottenItems).then((result) => {
+  //       console.log('\x1b[36mGot JKAnime metadata for:\x1b[39m', result.length, "search results")
+  //       return result.map((anime) => {
+  //         return {
+  //           id: `jkanime:${anime.slug}`,
+  //           type: anime.type,
+  //           name: anime.title,
+  //           poster: anime.poster,
+  //           description: anime.overview,
+  //           genres: (anime.genres) ? anime.genres.map((el) => el.slice(0, 1).toUpperCase() + el.slice(1)) : undefined
+  //         }
+  //       })
+  //     })
+  //   } else {
+  //     catalogPromise = jkanimeAPI.GetAiringAnime().then((result) => {
+  //       console.log('\x1b[36mGot JKAnime metadata for:\x1b[39m', result.length, "search results")
+  //       return result.map((anime) => {
+  //         return {
+  //           id: `jkanime:${anime.slug}`,
+  //           type: anime.type,
+  //           name: anime.title,
+  //           poster: anime.poster,
+  //           description: anime.overview,
+  //           genres: (anime.genres) ? anime.genres.map((el) => el.slice(0, 1).toUpperCase() + el.slice(1)) : undefined
+  //         }
+  //       })
+  //     })
+  //   }
+  // } else {
   //   if (res.locals.extraParams && !req.params.videoId.includes("onair")) {
   //     let genreArr = res.locals.extraParams.genre
   //     //calculate the page to start from, AnimeFLV uses 24 results per page
@@ -332,7 +332,7 @@ function HandleCatalogRequest(req, res, next) {
   //       })
   //     })
   //   }
-  // }
+  }
   if (!catalogPromise) catalogPromise = Promise.reject(Error(`Unknown catalog ${req.params.videoId}`)) //e.g. disabled sources' catalogs requested by old installs
   catalogPromise.then((metas) => {
     res.header('Cache-Control', CLIENT_CACHE.catalog)
@@ -389,10 +389,10 @@ function HandleCalendarRequest(req, res) {
     //   const ID = idDetails[1]
     //   console.log(`\x1b[33mGot ${videoID} ID:\x1b[39m ${ID}`)
     //   return animejaraAPI.GetAnimeBySlug(ID, "series") //only series have upcoming eps
-    } else if (videoID.startsWith("jkanime")) {
-      const ID = idDetails[1]
-      console.log(`\x1b[33mGot ${videoID} ID:\x1b[39m ${ID}`)
-      return jkanimeAPI.GetAnimeBySlug(ID) //only series have upcoming eps
+    // } else if (videoID.startsWith("jkanime")) {
+    //   const ID = idDetails[1]
+    //   console.log(`\x1b[33mGot ${videoID} ID:\x1b[39m ${ID}`)
+    //   return jkanimeAPI.GetAnimeBySlug(ID) //only series have upcoming eps
     } else {
       let animeIMDBIDPromise
       const ID = idDetails[1] //We want the second part of the videoID, which is the kitsu ID
