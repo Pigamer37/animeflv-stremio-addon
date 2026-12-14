@@ -48,7 +48,7 @@ function HandleStreamRequest(req, res, next) {
   let streams = []
   const idDetails = req.params.videoId.split(':')
   const videoID = idDetails[0] //We only want the first part of the videoID, which is the IMDB ID, the rest would be the season and episode
-  if (/*(videoID?.startsWith("animeflv")) || */(videoID?.startsWith("animeav1")) || (videoID?.startsWith("henaojara")) || (videoID?.startsWith("tioanime")) /*|| (videoID?.startsWith("animejara")) || (videoID?.startsWith("jkanime")) || (videoID?.startsWith("animegratis"))*/ || (videoID?.startsWith("latanime"))) { //If we got a provider-specific ID
+  if (/*(videoID?.startsWith("animeflv")) || */(videoID?.startsWith("animeav1")) || (videoID?.startsWith("henaojara")) || (videoID?.startsWith("tioanime")) /*|| (videoID?.startsWith("animejara")) || (videoID?.startsWith("jkanime")) || (videoID?.startsWith("animegratis"))*/ || (videoID?.startsWith("latanime")) || (videoID?.startsWith("porygonsubs"))) { //If we got a provider-specific ID
     const ID = idDetails[1] //We want the second part of the videoID
     let episode = idDetails[2] //undefined if we don't get an episode number in the query, which is fine
     let season
