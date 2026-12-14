@@ -9,6 +9,7 @@
 <p align="center"><img src="https://latanime.org/img/logito.png" alt="Latanime logo" width="256"/></p>
 <p align="center"><img src="https://apotoxinfansub.com/images/isologo.svg" alt="Apotoxin Fansub logo" width="256"/></p>
 <p align="center"><img src="https://porygonsubs.com/assets/img/logo-2.png" alt="PorygonSubs logo" width="256"/></p>
+<!-- <p align="center"><img src="https://animegratis.net/icons/logo_animegratis_web_desktop.webp" alt="AnimeGratis logo" width="256"/></p> -->
 Node.js and express.js based addon to add AnimeAV1, Henaojara, TioAnime, Latanime, Apotoxin Fansub & PorygonSubs functionallity to Stremio, not affiliated with any of them. (I'm new to backend so I'm using it as a learning experience).
 
 ## Normal use
@@ -24,7 +25,7 @@ Node.js and express.js based addon to add AnimeAV1, Henaojara, TioAnime, Latanim
   - :mag_right: Detective Conan episodes and movies also get Apotoxin Fansub's torrents (they play directly in Stremio) and streams. Apotoxin only subtitles Conan, so it has no catalog of its own
   - :mag_right: Pokémon and the other series PorygonSubs subtitles also get its streams (matched by IMDB ID for Pokémon, and by title for the rest)
 
-This addon provides metadata and streaming options from AnimeAV1, Henaojara, TioAnime, Latanime, Apotoxin Fansub & PorygonSubs. It offers a catalog with airing anime on the homepage, and a searchable catalog of all AnimeAV1, Henaojara, TioAnime, Latanime & PorygonSubs, even being able to filter by genre. Additionally, when you open an item on Stremio that matches some parameters set in the manifest (generated on [`index.js`](index.js)), or whenever you start watching something, the platform will call this addon. When the program can get the data for the item you are about to watch, some metadata will be provided and/or streaming options will appear as "AnimeFLV ...", "AnimeAV1 ...", "Henaojara ...", "TioAnime ...", "AnimeJara ...", "Latanime ..." or "PorygonSubs ..." (the ones marked as external open a player on your browser, working on getting more sources to be watchable directly on Stremio. You can add them by [configuring the addon](https://pigamer37.alwaysdata.net/configure), as they are not added by default).
+This addon provides metadata and streaming options from AnimeAV1, Henaojara, TioAnime, Latanime, Apotoxin Fansub & PorygonSubs. It offers a catalog with airing anime on the homepage, and a searchable catalog of all AnimeAV1, Henaojara, TioAnime, Latanime & PorygonSubs, even being able to filter by genre. Additionally, when you open an item on Stremio that matches some parameters set in the manifest (generated on [`index.js`](index.js)), or whenever you start watching something, the platform will call this addon. When the program can get the data for the item you are about to watch, some metadata will be provided and/or streaming options will appear as "AnimeFLV ...", "AnimeAV1 ...", "Henaojara ...", etc. (the ones marked as external open a player on your browser, working on getting more sources to be watchable directly on Stremio. You can add them by [configuring the addon](https://pigamer37.alwaysdata.net/configure), as they are not added by default).
 
 > [!TIP]
 > ### Recommendations
@@ -78,13 +79,13 @@ You can add some configuration before the call. Right now, the only available co
 >    ```
 1. Clone the repo/dowload the code on your machine however you like, and navigate to the project's directory (where `package.json` resides)
 2. Run the following command to install all necessary dependencies based on `package.json`:
-   ```
-   npm install
-   ```
+```bash
+npm install
+```
 3. Run a local instance of the server
 > [!TIP]
 > You can run a convenient instance of the project that will restart itself when you make changes to the files (after saving) using `nodemon`, with the preprogrammed devStartWeb command (`nodemon index.js` under the hood) with:
-> ```
+> ```bash
 > npm run devStartWeb
 > ```
 5. Make requests to the app on localhost:3000 (or the port set in an environment variable if it exists) or by using Stremio, in which case you'll need to install the addon (just provide Stremio the manifest url: "https://localhost:3000/manifest.json", for example)
@@ -93,7 +94,7 @@ You can add some configuration before the call. Right now, the only available co
 
 ## If a site blocks the server
 Some sites block whole IP ranges: JKAnime answers 403 to datacenter IPs such as GitHub's runners while working for users. If that happens to your server, route the requests through a proxy without changing any code (Node 22.21+ or 24.5+):
-```
+```bash
 NODE_USE_ENV_PROXY=1 HTTPS_PROXY=http://user:password@proxy-host:port npm start
 ```
 Add `NO_PROXY=api.themoviedb.org,graphql.anilist.co` to keep the metadata APIs on the direct connection.
@@ -118,6 +119,9 @@ Add `NO_PROXY=api.themoviedb.org,graphql.anilist.co` to keep the metadata APIs o
 > <p align="center"><img src="https://porygonsubs.com/assets/img/logo-2.png" alt="PorygonSubs logo" width="256"/></p>
 > This application/addon uses PorygonSubs but is not endorsed, certified, or otherwise approved by PorygonSubs.
 >
+<!-- > <p align="center"><img src="https://animegratis.net/icons/logo_animegratis_web_desktop.webp" alt="AnimeGratis logo" width="256"/></p>
+> This application/addon uses AnimeGratis but is not endorsed, certified, or otherwise approved by AnimeGratis.
+> -->
 <!-- > <p align="center"><img src="https://www3.animeflv.net/assets/animeflv/img/logo.png?v=2.3" alt="AnimeFLV logo" width="256"/></p>
 > This application/addon uses AnimeFLV but is not endorsed, certified, or otherwise approved by AnimeFLV.
 > -->
