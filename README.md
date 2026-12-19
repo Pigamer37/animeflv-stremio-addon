@@ -1,5 +1,7 @@
 # [AnimES Stremio addon](https://pigamer37.alwaysdata.net/manifest.json)
 <p align="center"><img src="https://raw.githubusercontent.com/Pigamer37/animeflv-stremio-addon/refs/heads/main/views/AnimES.png" alt="AnimES logo" width="256"/></p>
+
+<a href="https://status.stremio-addons.net/endpoints/a6a8d1d8-e564-42dc-bd55-0f027b8ca494" style="display:block" align="center"><img src="https://status.stremio-addons.net/api/v1/endpoints/a6a8d1d8-e564-42dc-bd55-0f027b8ca494/health/badge.svg" alt="Health badge"/><img src="https://status.stremio-addons.net/api/v1/endpoints/a6a8d1d8-e564-42dc-bd55-0f027b8ca494/uptimes/7d/badge.svg" alt="7d uptime" /> Full status page</a>
 <!-- <p align="center"><img src="https://www3.animeflv.net/assets/animeflv/img/logo.png?v=2.3" alt="AnimeFLV logo" width="256"/></p> -->
 <p align="center"><img src="https://animeav1.com/img/logo-dark.svg" alt="AnimeAV1 logo" width="256"/></p>
 <p align="center"><img src="https://i.imgur.com/cE0mosE.png" alt="Henaojara logo" width="256"/></p>
@@ -13,7 +15,10 @@
 Node.js and express.js based addon to add AnimeAV1, Henaojara, TioAnime, Latanime, Apotoxin Fansub & PorygonSubs functionallity to Stremio, not affiliated with any of them. (I'm new to backend so I'm using it as a learning experience).
 
 ## Normal use
-### Install by visiting <https://pigamer37.alwaysdata.net/configure>, or by copying <stremio://pigamer37.alwaysdata.net/manifest.json> on your browser or paste <https://pigamer37.alwaysdata.net/manifest.json> on the Stremio addons search bar :mag: or the Add addon button
+### Install
+Your best bet is to use the [addon's page on the community addon store/list](https://stremio-addons.net/addons/animeflv). This page let's you install the addon in any Stremio client you want or copy its manifest. This page also will tell you if there are any alternative deployments, if the addon is up, etc.
+
+However, you can also install it by visiting <https://pigamer37.alwaysdata.net/configure>, or by copying <stremio://pigamer37.alwaysdata.net/manifest.json> on your browser or paste <https://pigamer37.alwaysdata.net/manifest.json> on the Stremio addons search bar :mag: or the Add addon button.
 
 ### Features:
 - :tv: Catalog of currently airing anime, to keep up with what is currently being released

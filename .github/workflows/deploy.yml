@@ -68,6 +68,6 @@ jobs:
         API_KEY: ${{ secrets.API_KEY }}
         ACCOUNT: ${{ vars.USERNAME }}
       run: |
-        curl --fail-with-body -sS -basic POST \
+        curl --fail-with-body -sS --basic -X POST \
           -u "$API_KEY account=$ACCOUNT:" \
           https://api.alwaysdata.com/v1/site/970871/restart/
