@@ -79,7 +79,12 @@ function FormatStreams(title, number, magnets, embeds, onlyInternal) {
     return {
       infoHash,
       sources: params.getAll("tr").map((tracker) => "tracker:" + tracker).concat("dht:" + infoHash),
-      name: "Apotoxin\n" + quality + " (torrent)",
+      name: "Apotoxin",
+      badges: [
+        { label: "Apotoxin", icon: "https://apotoxinfansub.com/images/ico/favicon-32x32.png" },
+        { label: quality },
+        { label: "Torrent" }
+      ],
       description: epName + "\n⚙️ " + params.get("dn") + "\n🇯🇵🇪🇸",
       behaviorHints: { bingeGroup: "apotoxin|" + quality, filename: params.get("dn") || undefined }
     }
