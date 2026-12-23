@@ -5,7 +5,7 @@
 <!-- <p align="center"><img src="https://www3.animeflv.net/assets/animeflv/img/logo.png?v=2.3" alt="AnimeFLV logo" width="256"/></p> -->
 <p align="center"><img src="https://animeav1.com/img/logo-dark.svg" alt="AnimeAV1 logo" width="256"/></p>
 <p align="center"><img src="https://i.imgur.com/cE0mosE.png" alt="Henaojara logo" width="256"/></p>
-<p align="center"><img src="https://tioanime.com/assets/img/logo-dark.png" alt="Henaojara logo" width="256"/></p>
+<p align="center"><img src="https://tioanime.com/assets/img/logo-dark.png" alt="TioAnime logo" width="256"/></p>
 <!-- <p align="center"><img src="https://animejara.com/wp-content/uploads/2025/11/ANIMEJARA_INICIO3.png" alt="AnimeJara logo" width="300"/></p> -->
 <!-- <p align="center"><img src="https://cdn.jkdesa.com/assets3/css/img/jkanimenet-dark.png?v=2.0.184" alt="JKAnime logo" width="256"/></p> -->
 <p align="center"><img src="https://latanime.org/img/logito.png" alt="Latanime logo" width="256"/></p>
