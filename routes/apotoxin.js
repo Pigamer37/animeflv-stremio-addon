@@ -79,8 +79,12 @@ function FormatStreams(title, number, magnets, embeds, onlyInternal) {
     return {
       infoHash,
       sources: params.getAll("tr").map((tracker) => "tracker:" + tracker).concat("dht:" + infoHash),
-      name: "Apotoxin\n" + quality + " (torrent)",
-      description: epName + "\n⚙️ " + params.get("dn") + "\n🇯🇵🇪🇸",
+      name: "Apotoxin",
+      badges: streamParser.GetBadges("Apotoxin", { dub: false, dubLang: "es" }).concat([
+        { label: quality },
+        { label: "Torrent", icon: "https://stremio.github.io/stremio-icons/magnet-link.svg" }
+      ]),
+      description: epName + "\n⚙️ " + params.get("dn"),
       behaviorHints: { bingeGroup: "apotoxin|" + quality, filename: params.get("dn") || undefined }
     }
   })
