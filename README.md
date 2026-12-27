@@ -1,4 +1,4 @@
-# [AnimES Stremio addon](https://pigamer37.alwaysdata.net/manifest.json)
+# [AnimES Stremio addon](https://eb33844c60da-animeflv-stremio-addon.baby-beamup.club/manifest.json)
 <p align="center"><img src="https://raw.githubusercontent.com/Pigamer37/animeflv-stremio-addon/refs/heads/main/views/AnimES.png" alt="AnimES logo" width="256"/></p>
 
 <a href="https://status.stremio-addons.net/endpoints/a6a8d1d8-e564-42dc-bd55-0f027b8ca494" style="display:block" align="center"><img src="https://status.stremio-addons.net/api/v1/endpoints/a6a8d1d8-e564-42dc-bd55-0f027b8ca494/health/badge.svg" alt="Health badge"/><img src="https://status.stremio-addons.net/api/v1/endpoints/a6a8d1d8-e564-42dc-bd55-0f027b8ca494/uptimes/7d/badge.svg" alt="7d uptime" /> Full status page</a>
@@ -18,7 +18,7 @@ Node.js and express.js based addon to add AnimeAV1, Henaojara, TioAnime, Latanim
 ### Install
 Your best bet is to use the [addon's page on the community addon store/list](https://stremio-addons.net/addons/animeflv). This page let's you install the addon in any Stremio client you want or copy its manifest. This page also will tell you if there are any alternative deployments, if the addon is up, etc.
 
-However, you can also install it by visiting <https://pigamer37.alwaysdata.net/configure>, or by copying <stremio://pigamer37.alwaysdata.net/manifest.json> on your browser or paste <https://pigamer37.alwaysdata.net/manifest.json> on the Stremio addons search bar :mag: or the Add addon button.
+However, you can also install it by visiting <https://eb33844c60da-animeflv-stremio-addon.baby-beamup.club/configure>, or by copying <stremio://eb33844c60da-animeflv-stremio-addon.baby-beamup.club/manifest.json> on your browser or paste <https://eb33844c60da-animeflv-stremio-addon.baby-beamup.club/manifest.json> on the Stremio addons search bar :mag: or the Add addon button.
 
 ### Features:
 - :tv: Catalog of currently airing anime, to keep up with what is currently being released
@@ -30,7 +30,7 @@ However, you can also install it by visiting <https://pigamer37.alwaysdata.net/c
   - :mag_right: Detective Conan episodes and movies also get Apotoxin Fansub's torrents (they play directly in Stremio) and streams. Apotoxin only subtitles Conan, so it has no catalog of its own
   - :mag_right: Pokémon and the other series PorygonSubs subtitles also get its streams (matched by IMDB ID for Pokémon, and by title for the rest)
 
-This addon provides metadata and streaming options from AnimeAV1, Henaojara, TioAnime, Latanime, Apotoxin Fansub & PorygonSubs. It offers a catalog with airing anime on the homepage, and a searchable catalog of all AnimeAV1, Henaojara, TioAnime, Latanime & PorygonSubs, even being able to filter by genre. Additionally, when you open an item on Stremio that matches some parameters set in the manifest (generated on [`index.js`](index.js)), or whenever you start watching something, the platform will call this addon. When the program can get the data for the item you are about to watch, some metadata will be provided and/or streaming options will appear as "AnimeFLV ...", "AnimeAV1 ...", "Henaojara ...", etc. (the ones marked as external open a player on your browser, working on getting more sources to be watchable directly on Stremio. You can add them by [configuring the addon](https://pigamer37.alwaysdata.net/configure), as they are not added by default).
+This addon provides metadata and streaming options from AnimeAV1, Henaojara, TioAnime, Latanime, Apotoxin Fansub & PorygonSubs. It offers a catalog with airing anime on the homepage, and a searchable catalog of all AnimeAV1, Henaojara, TioAnime, Latanime & PorygonSubs, even being able to filter by genre. Additionally, when you open an item on Stremio that matches some parameters set in the manifest (generated on [`index.js`](index.js)), or whenever you start watching something, the platform will call this addon. When the program can get the data for the item you are about to watch, some metadata will be provided and/or streaming options will appear as "AnimeFLV ...", "AnimeAV1 ...", "Henaojara ...", etc. (the ones marked as external open a player on your browser, working on getting more sources to be watchable directly on Stremio. You can add them by [configuring the addon](https://eb33844c60da-animeflv-stremio-addon.baby-beamup.club/configure), as they are not added by default).
 
 > [!TIP]
 > ### Recommendations

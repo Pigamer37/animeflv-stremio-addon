@@ -1,0 +1,34 @@
+name: Deploy to Beamup
+run-name: Deploy to Beamup by @${{ github.actor }}
+
+on: 
+  push:
+    paths-ignore:
+    - 'README.md'
+    - 'LICENSE'
+    - '.gitattributes'
+    - '.gitignore'
+    - '.github/**'
+    branches:
+    - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy using Beamup action
+    if: github.repository == 'Pigamer37/animeflv-stremio-addon' #forks don't have the deploy secrets
+    environment: beamup
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout repo
+      uses: actions/checkout@v6.1.0
+      with:
+        fetch-depth: 0
+
+    - name: Deploy action
+      uses: Stremio/beamup-deploy-action@v1.0.1
+      with:
+        ssh_private_key: ${{ secrets.SSH_PRIVATE_KEY }}
+        beamup_host: ${{ vars.BEAMUP_HOST }}
+        username_github: ${{ vars.USERNAME_GITHUB }}
+        project_name: ${{ vars.PROJECT_NAME }}
