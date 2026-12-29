@@ -79,8 +79,10 @@ function FormatStreams(title, number, magnets, embeds, onlyInternal) {
     return {
       infoHash,
       sources: params.getAll("tr").map((tracker) => "tracker:" + tracker).concat("dht:" + infoHash),
-      name: "Apotoxin\n" + quality + " (torrent)",
-      description: epName + "\n⚙️ " + params.get("dn") + "\n🇯🇵🇪🇸",
+      name: "Apotoxin Torrent",
+      badges: streamParser.GetBadges("Apotoxin", { dub: false, dubLang: "es" })
+      .toSpliced(1, 0, { label: "🧲 Torrent" }).concat({ label: quality }),
+      description: epName + "\n🔗 " + params.get("dn") + "\n🇯🇵🇪🇸",
       behaviorHints: { bingeGroup: "apotoxin|" + quality, filename: params.get("dn") || undefined }
     }
   })
