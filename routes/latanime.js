@@ -127,7 +127,7 @@ async function GetEpisodeLinks(slug, epNumber, title) {
   const servers = $("a.play-video[data-player]").map((_, el) => {
     const embed = atob($(el).attr("data-player")).trim().replace("mega.nz/embed#!", "mega.nz/embed/")
     if (!/^https?:\/\//.test(embed)) return null //some entries are bare file names, not players
-    return { name: streamParser.getServerTitle(new URL(embed).hostname.replace(/^www\./, "")), embed, dub: dubLang !== undefined, dubLang }
+    return { name: streamParser.getServerTitle(new URL(embed).hostname.replace("ok", "Okru")), embed, dub: dubLang !== undefined, dubLang }
   }).get()
   return { title: title.replace(/\s+(latino|castellano|catal[aá]n)(?=(\s+s?\d{1,2})?$)/i, ""), number: epNumber, servers }
 }
